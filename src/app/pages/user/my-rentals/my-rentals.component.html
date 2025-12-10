@@ -1,0 +1,90 @@
+<div class="min-h-screen bg-slate-50 py-10 px-4 md:px-8">
+  
+  <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 animate-fade-in-up">
+    <div>
+      <h1 class="text-3xl font-black text-slate-900 uppercase tracking-tight">Mis Rentas</h1>
+      <p class="text-slate-500 text-sm font-medium">Historial de equipos y estatus de contratos.</p>
+    </div>
+    
+    <a routerLink="/" class="btn bg-zinc-900 hover:bg-zinc-800 text-white border-none shadow-xl hover:-translate-y-1 transition-all gap-3 px-8 h-12 rounded-lg font-bold uppercase tracking-wider text-sm flex items-center no-animation">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+      Rentar Nuevo Equipo
+    </a>
+  </div>
+
+  <div *ngIf="isLoading" class="flex justify-center py-10">
+      <span class="loading loading-spinner loading-lg text-amber-500"></span>
+  </div>
+
+  <div *ngIf="!isLoading && rentals.length > 0" class="card bg-white shadow-xl border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="table w-full">
+        <thead class="bg-zinc-900 text-white text-xs uppercase tracking-wider">
+          <tr>
+            <th class="py-4 pl-6 font-bold">Equipo</th>
+            <th class="font-bold">Fechas</th>
+            <th class="font-bold">Costo Total</th>
+            <th class="font-bold">Estatus</th>
+            <th class="text-right pr-6 font-bold">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          <tr *ngFor="let item of rentals" class="hover:bg-slate-50 transition-colors border-b border-slate-100 group">
+            
+            <td class="pl-6 py-4">
+              <div class="flex items-center gap-4">
+                <div class="avatar rounded-lg border border-slate-200 bg-slate-100 h-16 w-16 overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+                  <img [src]="item.machinery?.imageUrl || 'https://via.placeholder.com/100'" alt="Foto" class="object-cover h-full w-full" />
+                </div>
+                <div>
+                  <div class="font-bold text-slate-800 text-base leading-tight">{{ item.machinery?.name }}</div>
+                  <div class="text-xs text-slate-400 font-mono mt-1">FOLIO: #{{ item.id }}</div>
+                </div>
+              </div>
+            </td>
+
+            <td class="py-4">
+              <div class="flex flex-col gap-1 text-xs">
+                <div class="text-slate-600 flex items-center gap-2"><span class="w-2 h-2 bg-amber-500 rounded-full"></span> <span class="font-bold">Del:</span> {{ item.startDate | date:'dd/MM/yyyy' }}</div>
+                <div class="text-slate-600 flex items-center gap-2"><span class="w-2 h-2 bg-slate-300 rounded-full"></span> <span class="font-bold">Al:</span> {{ item.endDate | date:'dd/MM/yyyy' }}</div>
+              </div>
+            </td>
+
+            <td class="py-4">
+                <span class="font-black text-slate-800 text-lg tracking-tight">${{ item.totalPrice | number }}</span>
+                <span class="text-[10px] text-slate-400 font-bold block">MXN NETO</span>
+            </td>
+
+            <td class="py-4">
+                <span *ngIf="item.status === 'Activa'" class="badge badge-success text-white font-bold gap-1 shadow-sm p-3 uppercase text-[10px] tracking-wider">Activa</span>
+                <span *ngIf="item.status === 'Finalizada'" class="badge badge-ghost text-slate-500 font-bold p-3 bg-slate-200 uppercase text-[10px] tracking-wider">Finalizada</span>
+            </td>
+
+            <td class="pr-6 py-4 text-right">
+                <button *ngIf="item.status === 'Activa'" 
+                        (click)="devolver(item.id)" 
+                        class="btn btn-sm btn-outline border-slate-300 text-slate-500 hover:bg-red-600 hover:text-white hover:border-red-600 font-bold transition-colors shadow-sm">
+                    Devolver
+                </button>
+                
+                <span *ngIf="item.status !== 'Activa'" class="text-xs text-slate-300 font-bold italic">--</span>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && rentals.length === 0" class="flex flex-col items-center justify-center py-24 text-center animate-fade-in-up">
+    <div class="bg-white p-8 rounded-full shadow-xl mb-6 ring-8 ring-slate-100">
+        <span class="text-6xl grayscale opacity-50">🚜</span>
+    </div>
+    <h3 class="text-2xl font-black text-slate-800 mb-2 tracking-tight">No tienes rentas activas</h3>
+    <p class="text-slate-500 mb-8 max-w-md text-sm">Parece que aún no has rentado maquinaria. Revisa nuestro catálogo para empezar tu obra.</p>
+    <a routerLink="/" class="btn bg-zinc-900 hover:bg-zinc-800 text-white btn-lg font-bold shadow-xl border-none hover:scale-105 transition-transform px-10 gap-2">
+        Ir al Catálogo
+    </a>
+  </div>
+
+</div>

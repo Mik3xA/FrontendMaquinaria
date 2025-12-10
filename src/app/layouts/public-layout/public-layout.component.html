@@ -1,0 +1,146 @@
+<div class="flex h-screen w-full bg-slate-100 overflow-hidden">
+  <aside class="w-60 bg-slate-900 text-white flex flex-col shadow-2xl z-50 hidden md:flex border-r border-slate-800">
+    <div class="h-20 flex items-center gap-3 px-6 border-b border-slate-800 bg-black/20">
+        <div class="p-2 bg-amber-500 rounded text-slate-900">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <div class="leading-none">
+            <h1 class="font-black text-amber-500 tracking-widest text-xs uppercase">MAQUINARIA</h1>
+            <h2 class="font-bold text-white text-base tracking-tight">DEL BAJÍO</h2>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 py-6 space-y-1">
+        <a routerLink="/" routerLinkActive="bg-amber-500/10 text-amber-500 border-l-4 border-amber-500" [routerLinkActiveOptions]="{exact: true}" class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all rounded-r-lg group border-l-4 border-transparent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>Inicio
+        </a>
+        <a href="#catalogo" class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all rounded-r-lg group border-l-4 border-transparent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>Catálogo
+        </a>
+        <div class="pt-6 mt-6 border-t border-slate-800">
+            <p class="px-3 text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Mi Cuenta</p>
+            <div *ngIf="!isLoggedIn()" class="space-y-3 px-3">
+                <a routerLink="/login" class="flex items-center justify-center w-full py-2 bg-amber-500 text-slate-900 font-bold rounded hover:bg-amber-400 transition-colors text-sm">Iniciar Sesión</a>
+                <a routerLink="/register" class="flex items-center justify-center w-full py-2 border border-slate-600 text-slate-300 font-medium rounded hover:border-white hover:text-white transition-colors text-sm">Crear Cuenta</a>
+            </div>
+            <div *ngIf="isLoggedIn()" class="p-3 bg-slate-800 rounded-xl border border-slate-700 mx-2">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="avatar placeholder">
+                        <div class="bg-amber-500 text-slate-900 rounded-full w-8">
+                            <span class="text-sm font-bold">{{ getUserName().charAt(0).toUpperCase() }}</span>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs text-white font-bold truncate">{{ getUserName() }}</p>
+                        <p class="text-[10px] text-green-400 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> En línea</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                    <a routerLink="/mis-rentas" class="btn btn-xs btn-neutral border border-slate-600 text-slate-300 hover:text-white w-full flex justify-start">📄 Mis Rentas</a>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button (click)="openSettingsModal()" class="btn btn-xs btn-outline border-slate-600 text-slate-400 hover:text-white hover:border-white">⚙️ Config</button>
+                        <button (click)="logout()" class="btn btn-xs btn-error btn-outline">Salir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 overflow-y-auto relative bg-white scroll-smooth w-full">
+    <div class="md:hidden navbar bg-slate-900 text-white shadow-lg sticky top-0 z-50 px-4">
+        <div class="flex-1 flex items-center gap-2">
+            <div class="p-1 bg-amber-500 rounded text-slate-900"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></div>
+            <span class="font-bold tracking-tight">MAQUINARIA BAJÍO</span>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6 text-center text-xs text-slate-500"><p>&copy; 2025 Maquinaria del Bajío S.A. de C.V.</p></div>
+    </footer>
+  </main>
+</div>
+
+<dialog id="user_settings_modal" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box w-11/12 max-w-3xl bg-white text-slate-900 p-0 overflow-hidden rounded-2xl shadow-2xl">
+    
+    <div class="bg-zinc-900 px-8 py-5 flex items-center justify-between border-b border-amber-500">
+        <h3 class="font-black text-xl text-white flex items-center gap-3 uppercase tracking-wider">
+            <span class="text-amber-500 text-2xl">⚙️</span> Configuración
+        </h3>
+        <form method="dialog"><button class="btn btn-sm btn-circle btn-ghost text-white hover:bg-zinc-700">✕</button></form>
+    </div>
+    
+    <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div>
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6 border-b pb-2 border-slate-100">Información Personal</h4>
+            <div class="flex items-center gap-4 mb-8 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                <div class="avatar placeholder">
+                    <div class="bg-amber-100 text-amber-600 rounded-full w-16 text-3xl font-black ring-2 ring-white shadow-sm flex items-center justify-center">
+                        {{ getUserName().charAt(0).toUpperCase() }}
+                    </div>
+                </div>
+                <div>
+                    <p class="font-bold text-xl text-slate-800 leading-tight">{{ getUserName() }}</p>
+                    <div class="badge badge-success badge-sm text-white font-bold gap-1 mt-1">Cliente Verificado</div>
+                </div>
+            </div>
+            <div class="form-control w-full">
+                <label class="label font-bold text-zinc-600 text-xs mb-1">Fecha de Registro</label>
+                <input type="text" value="Noviembre 2025" readonly class="input input-bordered w-full bg-slate-50 text-slate-500 text-sm focus:outline-none border-slate-200" />
+            </div>
+        </div>
+
+        <div>
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6 border-b pb-2 border-slate-100">Seguridad</h4>
+
+            <div class="form-control w-full mb-4">
+                <label class="label font-bold text-zinc-600 text-xs mb-1">Contraseña Actual</label>
+                <div class="relative flex items-center">
+                    <input [type]="showCurrentPass ? 'text' : 'password'" [(ngModel)]="passwords.current" class="input input-bordered w-full bg-white focus:border-amber-500 text-sm h-11 pr-10" />
+                    <button type="button" (click)="toggleCurrentPass()" class="absolute right-3 text-zinc-400 hover:text-amber-600">
+                        <svg *ngIf="!showCurrentPass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>
+                        <svg *ngIf="showCurrentPass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-control w-full mb-4">
+                <label class="label font-bold text-zinc-600 text-xs mb-1">Nueva Contraseña</label>
+                <div class="relative flex items-center">
+                    <input [type]="showNewPass ? 'text' : 'password'" [(ngModel)]="passwords.new" class="input input-bordered w-full bg-white focus:border-amber-500 text-sm h-11 pr-10" />
+                    <button type="button" (click)="toggleNewPass()" class="absolute right-3 text-zinc-400 hover:text-amber-600">
+                        <svg *ngIf="!showNewPass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>
+                        <svg *ngIf="showNewPass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-control w-full mb-8">
+                <label class="label font-bold text-zinc-600 text-xs mb-1">Confirmar Contraseña</label>
+                <div class="relative flex items-center">
+                    <input [type]="showConfirmPass ? 'text' : 'password'" [(ngModel)]="passwords.confirm" class="input input-bordered w-full bg-white focus:border-amber-500 text-sm h-11 pr-10" />
+                    <button type="button" (click)="toggleConfirmPass()" class="absolute right-3 text-zinc-400 hover:text-amber-600">
+                        <svg *ngIf="!showConfirmPass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>
+                        <svg *ngIf="showConfirmPass" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <button (click)="updatePassword()" [disabled]="isLoading" class="w-full py-3 bg-zinc-900 hover:bg-black text-white font-bold rounded-lg shadow-md transition-colors uppercase tracking-wider text-sm flex items-center justify-center gap-2 disabled:bg-zinc-300">
+                <span *ngIf="isLoading" class="loading loading-spinner loading-sm"></span>
+                <span *ngIf="!isLoading">ACTUALIZAR CONTRASEÑA</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="bg-slate-50 px-8 py-4 flex justify-end gap-2 border-t border-slate-200">
+      <form method="dialog">
+        <button class="btn btn-ghost text-slate-500 hover:bg-slate-200 hover:text-slate-800 font-bold">Cerrar Ventana</button>
+      </form>
+    </div>
+  </div>
+  
+  <form method="dialog" class="modal-backdrop">
+    <button class="cursor-default opacity-0 w-full h-full cursor-default">close</button>
+  </form>
+</dialog>
